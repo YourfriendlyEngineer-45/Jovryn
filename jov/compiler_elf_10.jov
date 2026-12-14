@@ -1,0 +1,4 @@
+// jov/compiler_elf_10.jov - pad stub, v0.5
+fn elf_pad(fd: int) -> int {
+  return 0;
+}

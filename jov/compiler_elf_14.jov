@@ -1,0 +1,8 @@
+// jov/compiler_elf_14.jov - write all, v0.5
+fn elf_write_all(fd: int) -> int {
+  elf_header(fd);
+  elf_ph(fd);
+  elf_text(fd);
+  elf_rodata(fd);
+  return 0;
+}

@@ -1,0 +1,4 @@
+// jov/compiler_elf_12.jov - version, v0.5
+fn elf_version() -> int {
+  return 5;
+}

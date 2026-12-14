@@ -1,0 +1,7 @@
+// jov/compiler_elf_08.jov - elf_text wrapper, v0.5
+fn elf_text(fd: int) -> int {
+  elf_text_part1(fd);
+  elf_text_part2(fd);
+  elf_text_part3(fd);
+  return 0;
+}

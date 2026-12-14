@@ -1,0 +1,5 @@
+// jov/compiler_elf_13.jov - target, v0.5
+// target_arch: 1 = aarch64, 0 = x86_64
+fn elf_target() -> int {
+  return target_arch();
+}

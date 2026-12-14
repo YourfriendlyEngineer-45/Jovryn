@@ -1,0 +1,21 @@
+// jov/compiler_elf_06.jov - ELF rodata, v0.5
+// 42\n + hello jovryn\n
+fn elf_rodata(fd: int) -> int {
+  write_u8(fd, 52);
+  write_u8(fd, 50);
+  write_u8(fd, 10);
+  write_u8(fd, 104);
+  write_u8(fd, 101);
+  write_u8(fd, 108);
+  write_u8(fd, 108);
+  write_u8(fd, 111);
+  write_u8(fd, 32);
+  write_u8(fd, 106);
+  write_u8(fd, 111);
+  write_u8(fd, 118);
+  write_u8(fd, 114);
+  write_u8(fd, 121);
+  write_u8(fd, 110);
+  write_u8(fd, 10);
+  return 0;
+}

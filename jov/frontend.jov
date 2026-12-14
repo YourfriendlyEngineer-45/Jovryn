@@ -1,0 +1,16 @@
+// Frontend v0.2 - lexer, split small
+fn lex_count(s: string) -> int {
+  let n: int = str_len(s);
+  let i: int = 0;
+  let c: int = 0;
+  while (i < n) {
+    let ch: int = str_get(s, i);
+    if (ch == 32) { c = c + 1; }
+    i = i + 1;
+  }
+  return c;
+}
+fn main() -> int {
+  print_int(lex_count("a b c"));
+  return 0;
+}

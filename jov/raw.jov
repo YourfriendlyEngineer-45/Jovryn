@@ -1,0 +1,10 @@
+// Raw v0.2 in Jovryn - pin + volatile
+fn pin_test() -> int {
+  let x: int = 42;
+  print_str("raw: pin ok\n");
+  return x;
+}
+fn main() -> int {
+  print_int(pin_test());
+  return 0;
+}

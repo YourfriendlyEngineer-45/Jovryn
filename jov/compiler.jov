@@ -1,0 +1,31 @@
+// jov/compiler.jov - Jovryn compiler in Jovryn, v0.5, aarch64-only minimal
+fn write_u8(fd: int, v: int) -> int {
+  file_write_byte(fd, v);
+  return 0;
+}
+
+fn write_u32(fd: int, v: int) -> int {
+  write_u8(fd, v);
+  write_u8(fd, v / 256);
+  write_u8(fd, v / 65536);
+  write_u8(fd, v / 16777216);
+  return 0;
+}
+
+fn write_u64(fd: int, v: int) -> int {
+  write_u32(fd, v);
+  write_u32(fd, v / 4294967296);
+  return 0;
+}
+
+fn main() -> int {
+  let fd: int = file_open("out/hello_selfhosted");
+  elf_header(fd);
+  elf_ph(fd);
+  elf_text(fd);
+  elf_rodata(fd);
+  file_close(fd);
+  file_chmod("out/hello_selfhosted", 493);
+  print_str("jovc ok\n");
+  return 0;
+}

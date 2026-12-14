@@ -1,0 +1,10 @@
+// aarch64 print_int loop test - edge cases
+fn main() -> int {
+  print_int(0);
+  print_int(1);
+  print_int(42);
+  print_int(999);
+  print_int(12345);
+  print_int(0 - 7);
+  return 0;
+}

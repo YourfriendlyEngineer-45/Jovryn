@@ -1,0 +1,10 @@
+// Raw v0.2 test - pin + volatile - FIXED
+fn main() -> int {
+  let s: string = "pin me";
+  print_int(pin(s));
+  print_int(volatile_read(s));
+  volatile_write(s, 6);
+  print_str("raw ok\n");
+  print_int(unpin(s));
+  return 0;
+}

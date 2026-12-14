@@ -1,0 +1,9 @@
+// GC v0.3 test - moving GC
+fn main() -> int {
+  let a: string = "move me";
+  print_str(a);
+  print_str(" moving\n");
+  print_int(gc_moving_collect());
+  print_str("gc moving done\n");
+  return 0;
+}

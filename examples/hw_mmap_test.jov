@@ -1,0 +1,8 @@
+// HW mmap v0.4 - real mmap
+fn main() -> int {
+  let hw: int = hw_mmap();
+  reg_write(hw, 99);
+  print_int(reg_read(hw));
+  print_str("mmap ok\n");
+  return 0;
+}

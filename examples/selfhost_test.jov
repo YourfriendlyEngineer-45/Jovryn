@@ -1,0 +1,5 @@
+// Selfhost v0.4 test
+fn main() -> int {
+  print_str("selfhost ok\n");
+  return 0;
+}

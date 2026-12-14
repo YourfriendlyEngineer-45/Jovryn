@@ -1,0 +1,6 @@
+// Middle v0.2 - IR, 20 ops
+fn ir_add(a: int, b: int) -> int { return a + b; }
+fn main() -> int {
+  print_int(ir_add(2, 3));
+  return 0;
+}

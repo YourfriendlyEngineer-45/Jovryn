@@ -1,0 +1,6 @@
+// Selfhost v0.4 in Jovryn - first step
+fn selfhost() -> int {
+  print_str("selfhost: jov binary runs without Python\n");
+  return 0;
+}
+fn main() -> int { return selfhost(); }

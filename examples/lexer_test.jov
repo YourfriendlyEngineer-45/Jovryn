@@ -1,0 +1,22 @@
+fn count_tokens(s: string) -> int {
+  let n: int = str_len(s);
+  let i: int = 0;
+  let count: int = 0;
+  let in_word: int = 0;
+  while (i < n) {
+    let c: int = str_get(s, i);
+    if (c == 32) { in_word = 0; } else {
+      if (c == 10) { in_word = 0; } else {
+        if (in_word == 0) { count = count + 1; in_word = 1; }
+      }
+    }
+    i = i + 1;
+  }
+  return count;
+}
+fn main() -> int {
+  let s: string = "let x = 42;";
+  print_int(count_tokens(s));
+  print_str("tokens\n");
+  return 0;
+}

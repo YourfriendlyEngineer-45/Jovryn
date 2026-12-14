@@ -1,0 +1,9 @@
+fn main() -> int {
+  let fd: int = file_open("out/file_test_out.txt");
+  file_write_byte(fd, 65);
+  file_write_byte(fd, 66);
+  file_close(fd);
+  file_chmod("out/file_test_out.txt", 493);
+  print_str("file ok\n");
+  return 0;
+}

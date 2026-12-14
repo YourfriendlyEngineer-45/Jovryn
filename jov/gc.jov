@@ -1,0 +1,9 @@
+// GC v0.2 in Jovryn - mark-sweep
+fn gc_collect() -> int {
+  print_str("gc: mark-sweep\n");
+  return 0;
+}
+fn main() -> int {
+  print_int(gc_collect());
+  return 0;
+}

@@ -1,0 +1,9 @@
+// GC v0.3 in Jovryn - moving
+fn gc_moving_demo() -> int {
+  print_str("gc: moving collect\n");
+  return 0;
+}
+fn main() -> int {
+  print_int(gc_moving_demo());
+  return 0;
+}

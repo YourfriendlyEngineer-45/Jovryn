@@ -1,0 +1,8 @@
+// HW regs v0.3 test - validated HW window - FIXED
+fn main() -> int {
+  let hw = hw_mmap();
+  reg_write(hw, 42);
+  print_int(reg_read(hw));
+  print_str("hw ok\n");
+  return 0;
+}

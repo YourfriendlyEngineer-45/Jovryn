@@ -1,0 +1,5 @@
+// jov/compiler_elf_11.jov - done, v0.5
+fn elf_done(fd: int) -> int {
+  print_str("elf done\n");
+  return 0;
+}

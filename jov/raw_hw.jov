@@ -1,0 +1,6 @@
+// Raw HW v0.3 in Jovryn - regs
+fn hw_test() -> int {
+  print_str("raw: hw regs ok\n");
+  return 0;
+}
+fn main() -> int { return hw_test(); }

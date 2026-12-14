@@ -1,0 +1,5 @@
+// jov/compiler_elf_07.jov - elf_header wrapper, v0.5
+fn elf_header(fd: int) -> int {
+  elf_header_part1(fd);
+  return 0;
+}

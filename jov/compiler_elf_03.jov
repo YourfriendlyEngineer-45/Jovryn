@@ -1,0 +1,11 @@
+// jov/compiler_elf_03.jov - ELF text part 1, v0.5
+// write 42\n : mov x0,1 / movz x1,176 / movk x1,0x40 / movz x2,3 / movz x8,64 / svc
+fn elf_text_part1(fd: int) -> int {
+  write_u32(fd, 3530010912);
+  write_u32(fd, 3530011905);
+  write_u32(fd, 4098771873);
+  write_u32(fd, 3530011234);
+  write_u32(fd, 3530011400);
+  write_u32(fd, 3556769793);
+  return 0;
+}

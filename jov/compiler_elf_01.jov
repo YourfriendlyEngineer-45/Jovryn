@@ -1,0 +1,18 @@
+// jov/compiler_elf_01.jov - ELF header FIXED v0.5
+// 64 bytes total
+fn elf_header_part1(fd: int) -> int {
+  write_u32(fd, 1179403647);
+  write_u32(fd, 65794);
+  write_u32(fd, 0);
+  write_u32(fd, 0);
+  write_u32(fd, 11993090);
+  write_u32(fd, 1);
+  write_u64(fd, 4194424);
+  write_u64(fd, 64);
+  write_u64(fd, 0);
+  write_u32(fd, 0);
+  write_u32(fd, 3670080);
+  write_u32(fd, 1);
+  write_u32(fd, 0);
+  return 0;
+}

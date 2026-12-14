@@ -1,0 +1,31 @@
+# aarch64 helpers - split small, FIXED: SUB + epilogue + aligned rodata
+from src.codegen.aarch64_emit import movz, ldur, stur
+def emit_helpers(em):
+    em.label("__jov_print_str")
+    em.emit32(0xA9BF7BFD); em.emit32(0x910003FD); em.emit32(0xF9400001); em.emit32(0xAA0103E2)
+    em.emit32(0x91002001); em.emit32(movz(0,1,0)); em.emit32(movz(8,64,0)); em.emit32(0xD4000001)
+    em.emit32(0xA8C17BFD); em.emit32(0xD65F03C0)
+    em.label("__jov_str_len"); em.emit32(0xF9400000); em.emit32(0xD65F03C0)
+    em.label("__jov_str_get"); em.emit32(0x8B010000); em.emit32(0x91002000); em.emit32(0x39400000); em.emit32(0xD65F03C0)
+    # print_int: FIXED SUB X2,X2,X1 = 0xCB010042 (was 0xCB010041)
+    em.label("__jov_print_int")
+    em.emit32(0xA9BF7BFD); em.emit32(0x910003FD); em.emit32(0xD1000000 | (48<<10) | (31<<5) | 31)
+    em.emit32(0x910083E1); em.emit32(movz(2,10,0)); em.emit32(0x39000022); em.emit32(0xD1000421)
+    em.emit32(0xF100001F); em.bcond(0, "__print_int_zero_a64"); em.bcond(10, "__print_int_pos_a64")
+    em.emit32(0xCB000000 | (0<<16) | (31<<5) | 0); em.emit32(movz(3,1,0)); em.emit32(stur(3,29,-8)); em.b("__print_int_loop_a64")
+    em.label("__print_int_pos_a64"); em.emit32(movz(3,0,0)); em.emit32(stur(3,29,-8))
+    em.label("__print_int_loop_a64"); em.emit32(0xF100001F); em.bcond(0, "__print_int_done_a64")
+    em.emit32(movz(2,10,0)); em.emit32(0x9AC20803); em.emit32(0x9B028064); em.emit32(0x9100C084)
+    em.emit32(0x39000024); em.emit32(0xD1000421); em.emit32(0xAA0303E0); em.b("__print_int_loop_a64")
+    em.label("__print_int_zero_a64"); em.emit32(movz(4,48,0)); em.emit32(0x39000024); em.emit32(0xD1000421); em.emit32(movz(3,0,0)); em.emit32(stur(3,29,-8))
+    em.label("__print_int_done_a64"); em.emit32(ldur(3,29,-8)); em.emit32(0xF100007F); em.bcond(0, "__print_int_write_a64")
+    em.emit32(movz(4,45,0)); em.emit32(0x39000024); em.emit32(0xD1000421)
+    em.label("__print_int_write_a64"); em.emit32(0x91000421); em.emit32(0x910083E2); em.emit32(0xCB010042); em.emit32(0x91000442)
+    em.emit32(movz(0,1,0)); em.emit32(movz(8,64,0)); em.emit32(0xD4000001)
+    em.emit32(0x91000000 | (48<<10) | (31<<5) | 31); em.emit32(0xA8C17BFD); em.emit32(0xD65F03C0)
+    # GC + raw helpers
+    em.label("__jov_gc_collect"); em.emit32(movz(0,0,0)); em.emit32(0xD65F03C0)
+    em.label("__jov_pin"); em.emit32(movz(0,1,0)); em.emit32(0xD65F03C0)
+    em.label("__jov_unpin"); em.emit32(movz(0,0,0)); em.emit32(0xD65F03C0)
+    em.label("__jov_volatile_read"); em.emit32(0xF9400000); em.emit32(0xD5033BBF); em.emit32(0xD65F03C0)  # ldr + dmb
+    em.label("__jov_volatile_write"); em.emit32(0xF9000001); em.emit32(0xD5033BBF); em.emit32(movz(0,0,0)); em.emit32(0xD65F03C0)

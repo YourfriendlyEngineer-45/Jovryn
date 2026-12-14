@@ -1,0 +1,154 @@
+// jov/compiler.jov - Jovryn compiler in Jovryn, v0.5, aarch64-only minimal
+fn write_u8(fd: int, v: int) -> int {
+  file_write_byte(fd, v);
+  return 0;
+}
+
+fn write_u32(fd: int, v: int) -> int {
+  write_u8(fd, v);
+  write_u8(fd, v / 256);
+  write_u8(fd, v / 65536);
+  write_u8(fd, v / 16777216);
+  return 0;
+}
+
+fn write_u64(fd: int, v: int) -> int {
+  write_u32(fd, v);
+  write_u32(fd, v / 4294967296);
+  return 0;
+}
+
+fn main() -> int {
+  let fd: int = file_open("out/hello_selfhosted");
+  elf_header(fd);
+  elf_ph(fd);
+  elf_text(fd);
+  elf_rodata(fd);
+  file_close(fd);
+  file_chmod("out/hello_selfhosted", 493);
+  print_str("jovc ok\n");
+  return 0;
+}
+// jov/compiler_elf_01.jov - ELF header FIXED v0.5
+// 64 bytes total
+fn elf_header_part1(fd: int) -> int {
+  write_u32(fd, 1179403647);
+  write_u32(fd, 65794);
+  write_u32(fd, 0);
+  write_u32(fd, 0);
+  write_u32(fd, 11993090);
+  write_u32(fd, 1);
+  write_u64(fd, 4194424);
+  write_u64(fd, 64);
+  write_u64(fd, 0);
+  write_u32(fd, 0);
+  write_u32(fd, 3670080);
+  write_u32(fd, 1);
+  write_u32(fd, 0);
+  return 0;
+}
+// jov/compiler_elf_02.jov - ELF program header, v0.5
+// 56 bytes: type, flags, offset, vaddr, paddr, filesz, memsz, align
+fn elf_ph(fd: int) -> int {
+  write_u32(fd, 1);
+  write_u32(fd, 7);
+  write_u64(fd, 0);
+  write_u64(fd, 4194304);
+  write_u64(fd, 4194304);
+  write_u64(fd, 192);
+  write_u64(fd, 192);
+  write_u64(fd, 4096);
+  return 0;
+}
+// jov/compiler_elf_03.jov - ELF text part 1, v0.5
+// write 42\n : mov x0,1 / movz x1,176 / movk x1,0x40 / movz x2,3 / movz x8,64 / svc
+fn elf_text_part1(fd: int) -> int {
+  write_u32(fd, 3530010912);
+  write_u32(fd, 3530011905);
+  write_u32(fd, 4098771873);
+  write_u32(fd, 3530011234);
+  write_u32(fd, 3530011400);
+  write_u32(fd, 3556769793);
+  return 0;
+}
+// jov/compiler_elf_04.jov - ELF text part 2, v0.5
+// write hello jovryn\n : mov x0,1 / movz x1,179 / movk x1,0x40 / movz x2,13 / movz x8,64 / svc
+fn elf_text_part2(fd: int) -> int {
+  write_u32(fd, 3530010912);
+  write_u32(fd, 3530012001);
+  write_u32(fd, 4098771873);
+  write_u32(fd, 3530011330);
+  write_u32(fd, 3530011400);
+  write_u32(fd, 3556769793);
+  return 0;
+}
+// jov/compiler_elf_05.jov - ELF text part 3, v0.5
+// exit : movz x8,93 / svc
+fn elf_text_part3(fd: int) -> int {
+  write_u32(fd, 3530011576);
+  write_u32(fd, 3556769793);
+  return 0;
+}
+// jov/compiler_elf_06.jov - ELF rodata, v0.5
+// 42\n + hello jovryn\n
+fn elf_rodata(fd: int) -> int {
+  write_u8(fd, 52);
+  write_u8(fd, 50);
+  write_u8(fd, 10);
+  write_u8(fd, 104);
+  write_u8(fd, 101);
+  write_u8(fd, 108);
+  write_u8(fd, 108);
+  write_u8(fd, 111);
+  write_u8(fd, 32);
+  write_u8(fd, 106);
+  write_u8(fd, 111);
+  write_u8(fd, 118);
+  write_u8(fd, 114);
+  write_u8(fd, 121);
+  write_u8(fd, 110);
+  write_u8(fd, 10);
+  return 0;
+}
+// jov/compiler_elf_07.jov - elf_header wrapper, v0.5
+fn elf_header(fd: int) -> int {
+  elf_header_part1(fd);
+  return 0;
+}
+// jov/compiler_elf_08.jov - elf_text wrapper, v0.5
+fn elf_text(fd: int) -> int {
+  elf_text_part1(fd);
+  elf_text_part2(fd);
+  elf_text_part3(fd);
+  return 0;
+}
+// jov/compiler_elf_09.jov - checks stub, v0.5, full in v0.6
+fn elf_check(fd: int) -> int {
+  return 0;
+}
+// jov/compiler_elf_10.jov - pad stub, v0.5
+fn elf_pad(fd: int) -> int {
+  return 0;
+}
+// jov/compiler_elf_11.jov - done, v0.5
+fn elf_done(fd: int) -> int {
+  print_str("elf done\n");
+  return 0;
+}
+// jov/compiler_elf_12.jov - version, v0.5
+fn elf_version() -> int {
+  return 5;
+}
+// jov/compiler_elf_13.jov - target, v0.5
+// target_arch: 1 = aarch64, 0 = x86_64
+fn elf_target() -> int {
+  return target_arch();
+}
+// jov/compiler_elf_14.jov - write all, v0.5
+fn elf_write_all(fd: int) -> int {
+  elf_header(fd);
+  elf_ph(fd);
+  elf_text(fd);
+  elf_rodata(fd);
+  return 0;
+}

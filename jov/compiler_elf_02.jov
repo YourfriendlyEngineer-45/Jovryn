@@ -1,0 +1,13 @@
+// jov/compiler_elf_02.jov - ELF program header, v0.5
+// 56 bytes: type, flags, offset, vaddr, paddr, filesz, memsz, align
+fn elf_ph(fd: int) -> int {
+  write_u32(fd, 1);
+  write_u32(fd, 7);
+  write_u64(fd, 0);
+  write_u64(fd, 4194304);
+  write_u64(fd, 4194304);
+  write_u64(fd, 192);
+  write_u64(fd, 192);
+  write_u64(fd, 4096);
+  return 0;
+}

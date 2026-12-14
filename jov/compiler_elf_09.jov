@@ -1,0 +1,4 @@
+// jov/compiler_elf_09.jov - checks stub, v0.5, full in v0.6
+fn elf_check(fd: int) -> int {
+  return 0;
+}

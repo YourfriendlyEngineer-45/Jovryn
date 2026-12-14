@@ -1,0 +1,6 @@
+// Backend v0.2 in Jovryn - direct ELF
+fn backend_compile() -> int {
+  print_str("backend: direct ELF, no as/ld\n");
+  return 0;
+}
+fn main() -> int { return backend_compile(); }

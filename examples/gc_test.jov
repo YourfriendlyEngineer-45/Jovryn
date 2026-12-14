@@ -1,0 +1,11 @@
+// GC v0.2 test - alloc, drop, collect
+fn main() -> int {
+  let a: string = "hello";
+  let b: string = "world";
+  print_str(a);
+  print_str(" gc test\n");
+  // b dropped after use, gc_collect should free it
+  print_int(gc_collect());
+  print_str("gc done\n");
+  return 0;
+}
