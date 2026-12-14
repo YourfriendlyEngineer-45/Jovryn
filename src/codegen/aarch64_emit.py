@@ -25,3 +25,5 @@ class Emitter:
     def mov_imm64(self, rd, val):
         self.emit32(movz(rd, val & 0xFFFF, 0)); self.emit32(movk(rd, (val>>16) & 0xFFFF, 16))
         self.emit32(movk(rd, (val>>32) & 0xFFFF, 32)); self.emit32(movk(rd, (val>>48) & 0xFFFF, 48))
+def ldr_imm(rt, rn, imm12): return 0xF9400000 | ((imm12 & 0xFFF)<<10) | (rn<<5) | rt
+def str_imm(rt, rn, imm12): return 0xF9000000 | ((imm12 & 0xFFF)<<10) | (rn<<5) | rt
