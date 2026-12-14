@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build artifacts and output directory
+out/
+*.o
+*.elf
+
+# OS generated files
+.DS_Store
+Thumbs.db
