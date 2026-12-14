@@ -1,5 +1,5 @@
 # aarch64 ELF v0.5 FIXED - keeps build_elf_aarch64(em, str_literals)
-# ONLY fix: rodata.append(0) after each string for C-string NUL
+# Ensure C-string NUL termination for rodata literals
 import struct
 BASE=0x400000
 def build_elf_aarch64(em, str_literals):
