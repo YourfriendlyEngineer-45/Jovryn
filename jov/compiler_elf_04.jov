@@ -1,11 +1,10 @@
-// jov/compiler_elf_04.jov - ELF text part 2, v0.5
-// write hello jovryn\n : mov x0,1 / movz x1,179 / movk x1,0x40 / movz x2,13 / movz x8,64 / svc
+// jov/compiler_elf_04.jov - ELF text part 2, v0.5 FIXED
 fn elf_text_part2(fd: int) -> int {
-  write_u32(fd, 3530010912);
-  write_u32(fd, 3530012001);
-  write_u32(fd, 4098771873);
-  write_u32(fd, 3530011330);
-  write_u32(fd, 3530011400);
-  write_u32(fd, 3556769793);
+  write_u32(fd, 3531604000); // movz x0, #1
+  write_u32(fd, 3531609697); // movz x1, #179
+  write_u32(fd, 4070574081); // movk x1, #0x40, lsl #16
+  write_u32(fd, 3531604386); // movz x2, #13
+  write_u32(fd, 3531606024); // movz x8, #64
+  write_u32(fd, 3556769793); // svc #0
   return 0;
 }

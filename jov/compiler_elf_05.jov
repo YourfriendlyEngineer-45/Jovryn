@@ -1,7 +1,6 @@
-// jov/compiler_elf_05.jov - ELF text part 3, v0.5
-// exit : movz x8,93 / svc
+// jov/compiler_elf_05.jov - ELF text part 3, v0.5 FIXED
 fn elf_text_part3(fd: int) -> int {
-  write_u32(fd, 3530011576);
-  write_u32(fd, 3556769793);
+  write_u32(fd, 3531606952); // movz x8, #93
+  write_u32(fd, 3556769793); // svc #0
   return 0;
 }
